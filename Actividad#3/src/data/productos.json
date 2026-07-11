@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "nombre": "Teclado mecánico",
+        "categoria": "Tecnología",
+        "precio": 350,
+        "stock": 10
+    },
+    {
+        "id": 2,
+        "nombre": "Mouse inalámbrico",
+        "categoria": "Tecnología",
+        "precio": 175.5,
+        "stock": 20
+    },
+    {
+        "id": 3,
+        "nombre": "Cuaderno universitario",
+        "categoria": "Papelería",
+        "precio": 25,
+        "stock": 50
+    }
+]

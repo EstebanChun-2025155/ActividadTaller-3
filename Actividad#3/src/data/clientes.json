@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "nombre": "Carlos López",
+        "dpi": "1234567890101",
+        "telefono": 55551234,
+        "correo": "carlos@gmail.com",
+        "tipoCliente": "Nuevo"
+    },
+    {
+        "id": 2,
+        "nombre": "Ana Martínez",
+        "dpi": "2345678901202",
+        "telefono": 45678901,
+        "correo": "ana@hotmail.com",
+        "tipoCliente": "Frecuente"
+    },
+    {
+        "id": 3,
+        "nombre": "Jose Enrique",
+        "dpi": "8899774455612",
+        "telefono": 55883311,
+        "correo": "enrique@gmail.com",
+        "tipoCliente": "Frecuente"
+    }
+]

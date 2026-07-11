@@ -1,79 +1,49 @@
-import { Cliente } from "../models/cliente";
-import { Producto } from "../models/producto";
 import { TipoCliente } from "../models/tipoCliente";
 
-export function convertirNumero(valor: string): number {
-    if (valor.trim() === "") {
-        return NaN;
-    }
-
-    return Number(valor);
+export function validarNombre(nombre: string): boolean {
+  return nombre.trim() !== "";
 }
 
-export function validarCliente(cliente: Omit<Cliente, "id">): string[] {
-    const errores: string[] = [];
-
-    if (cliente.nombre.trim() === "") {
-        errores.push("El nombre del cliente es obligatorio.");
-    }
-
-    if (!/^\d{13}$/.test(cliente.dpi)) {
-        errores.push("El DPI debe tener exactamente 13 dígitos.");
-    }
-
-    if (
-        isNaN(cliente.telefono) ||
-        !Number.isInteger(cliente.telefono) ||
-        cliente.telefono < 10000000 ||
-        cliente.telefono > 99999999
-    ) {
-        errores.push("El teléfono debe ser un número entero de 8 dígitos.");
-    }
-
-    if (
-        !cliente.correo.endsWith("@gmail.com") &&
-        !cliente.correo.endsWith("@hotmail.com")
-    ) {
-        errores.push("El correo debe terminar en @gmail.com o @hotmail.com.");
-    }
-
-    if (!Object.values(TipoCliente).includes(cliente.tipoCliente)) {
-        errores.push("El tipo de cliente debe ser NUEVO, FRECUENTE o VIP.");
-    }
-
-    return errores;
+export function validarDpi(dpi: string): boolean {
+  return /^\d{13}$/.test(dpi.trim());
 }
 
-export function validarProducto(producto: Omit<Producto, "id">): string[] {
-    const errores: string[] = [];
-
-    if (producto.nombre.trim() === "") {
-        errores.push("El nombre del producto es obligatorio.");
-    }
-
-    if (producto.categoria.trim() === "") {
-        errores.push("La categoría del producto es obligatoria.");
-    }
-
-    if (isNaN(producto.precio) || producto.precio <= 0) {
-        errores.push("El precio debe ser un número mayor que 0.");
-    }
-
-    if (
-        isNaN(producto.stock) ||
-        !Number.isInteger(producto.stock) ||
-        producto.stock < 0
-    ) {
-        errores.push("El stock debe ser un número entero mayor o igual a 0.");
-    }
-
-    return errores;
+export function validarTelefono(telefono: string): boolean {
+  return /^\d{8}$/.test(telefono.trim());
 }
 
-export function mostrarErrores(errores: string[]): void {
-    console.log("\nErrores encontrados:");
+export function validarCorreo(correo: string): boolean {
+  const valor = correo.trim().toLowerCase();
+  return valor.endsWith("@gmail.com") || valor.endsWith("@hotmail.com");
+}
 
-    errores.forEach((error) => {
-        console.log(`- ${error}`);
-    });
+export function validarTipoCliente(tipo: string): boolean {
+  return Object.keys(TipoCliente).includes(tipo.trim().toUpperCase());
+}
+
+export function obtenerTipoCliente(tipo: string): TipoCliente {
+  const valor = tipo.trim().toUpperCase();
+  if (valor === "FRECUENTE") return TipoCliente.FRECUENTE;
+  if (valor === "VIP") return TipoCliente.VIP;
+  return TipoCliente.NUEVO;
+}
+
+export function validarCategoria(categoria: string): boolean {
+  return categoria.trim() !== "";
+}
+
+export function validarPrecio(precio: string): boolean {
+  if (precio.trim() === "") return false;
+  const valor = Number(precio);
+  return !Number.isNaN(valor) && valor > 0;
+}
+
+export function validarStock(stock: string): boolean {
+  if (stock.trim() === "") return false;
+  const valor = Number(stock);
+  return !Number.isNaN(valor) && Number.isInteger(valor) && valor >= 0;
+}
+
+export function validarId(id: number): boolean {
+  return Number.isInteger(id) && id > 0;
 }
